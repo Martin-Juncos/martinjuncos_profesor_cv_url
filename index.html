@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Currículum Vitae de Martin Juncos, Full Stack Developer.">
+    <title>CV | Martin Juncos</title>
+    <style>
+        :root {
+            --bg: #eef3f8;
+            --bg-accent: #dbe7f4;
+            --surface: rgba(255, 255, 255, 0.88);
+            --surface-strong: #ffffff;
+            --surface-border: rgba(15, 23, 42, 0.08);
+            --text: #102033;
+            --muted: #526173;
+            --primary: #16324f;
+            --primary-soft: #2d5c88;
+            --shadow: 0 24px 80px rgba(16, 32, 51, 0.12);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --preview-scale: 1.18;
+            --modal-preview-scale: 1.12;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 32%),
+                radial-gradient(circle at top right, rgba(45, 92, 136, 0.12), transparent 26%),
+                linear-gradient(180deg, var(--bg) 0%, var(--bg-accent) 100%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 78%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 48px 0 32px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 28px;
+            grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+            align-items: stretch;
+            margin-bottom: 28px;
+        }
+
+        .hero-card,
+        .info-card,
+        .viewer-card {
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+        }
+
+        .hero-card {
+            padding: 38px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(22, 50, 79, 0.08);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 18px 0 14px;
+            font-size: clamp(2.2rem, 4vw, 4rem);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+        }
+
+        .lead {
+            max-width: 62ch;
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 1.08rem;
+            line-height: 1.7;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            padding: 0 20px;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            transform: translateY(-1px);
+        }
+
+        .button:focus-visible {
+            outline: 3px solid rgba(45, 92, 136, 0.25);
+            outline-offset: 2px;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 12px 30px rgba(22, 50, 79, 0.22);
+        }
+
+        .button-primary:hover,
+        .button-primary:focus-visible {
+            background: #0f2740;
+        }
+
+        .button-secondary {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(22, 50, 79, 0.14);
+            color: var(--primary);
+        }
+
+        .button-secondary:hover,
+        .button-secondary:focus-visible {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .info-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+        }
+
+        .preview-trigger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .preview-trigger:focus-visible {
+            outline: 3px solid rgba(45, 92, 136, 0.28);
+            outline-offset: 10px;
+            border-radius: 40px;
+        }
+
+        .mobile-preview {
+            width: min(100%, 274px);
+            margin: 0 auto;
+            padding: 12px;
+            border-radius: 36px;
+            background: linear-gradient(180deg, #0f1724, #1f3148);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                0 18px 40px rgba(16, 32, 51, 0.24);
+        }
+
+        .mobile-preview--static {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .preview-trigger:hover .mobile-preview--static,
+        .preview-trigger:focus-visible .mobile-preview--static {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                0 26px 52px rgba(16, 32, 51, 0.28);
+        }
+
+        .mobile-preview-top {
+            width: 78px;
+            height: 8px;
+            margin: 0 auto 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .mobile-preview-screen {
+            overflow: hidden;
+            height: 520px;
+            border-radius: 28px;
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-preview-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .site-preview-frame {
+            display: block;
+            width: calc(100% / var(--preview-scale));
+            height: calc(520px / var(--preview-scale));
+            border: none;
+            background: #ffffff;
+            transform: scale(var(--preview-scale));
+            transform-origin: top left;
+        }
+
+        .preview-modal[hidden] {
+            display: none;
+        }
+
+        .preview-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(11, 19, 32, 0.72);
+            backdrop-filter: blur(10px);
+        }
+
+        .preview-modal__dialog {
+            position: relative;
+            width: min(100%, 520px);
+            max-height: calc(100vh - 48px);
+            padding: 52px 28px 28px;
+            overflow: auto;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(242, 247, 252, 0.9);
+            box-shadow: 0 36px 100px rgba(0, 0, 0, 0.32);
+        }
+
+        .preview-modal__close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(16, 32, 51, 0.1);
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .preview-modal__close:hover,
+        .preview-modal__close:focus-visible {
+            background: rgba(16, 32, 51, 0.16);
+            outline: none;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .mobile-preview--modal {
+            width: min(100%, 388px);
+            padding: 14px;
+            border-radius: 42px;
+        }
+
+        .mobile-preview--modal .mobile-preview-top {
+            width: 92px;
+            margin-bottom: 12px;
+        }
+
+        .mobile-preview--modal .mobile-preview-screen {
+            height: 720px;
+            border-radius: 32px;
+        }
+
+        .mobile-preview--modal .site-preview-frame {
+            width: calc(100% / var(--modal-preview-scale));
+            height: calc(720px / var(--modal-preview-scale));
+            transform: scale(var(--modal-preview-scale));
+        }
+
+        .viewer-card {
+            overflow: hidden;
+        }
+
+        .viewer-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 24px 28px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 251, 255, 0.8));
+        }
+
+        .viewer-title {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .viewer-copy {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .viewer-shell {
+            padding: 22px;
+            background: linear-gradient(180deg, rgba(240, 245, 251, 0.88), rgba(228, 236, 245, 0.72));
+        }
+
+        .viewer-frame {
+            overflow: hidden;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: var(--radius-lg);
+            background: var(--surface-strong);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+
+        .pdf-embed {
+            display: block;
+            width: 100%;
+            height: min(78vh, 1100px);
+            min-height: 620px;
+            border: none;
+            background: #ffffff;
+        }
+
+        .pdf-fallback {
+            padding: 24px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .pdf-fallback a {
+            color: var(--primary-soft);
+            font-weight: 700;
+        }
+
+        .footer-note {
+            margin: 18px 6px 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .page {
+                width: min(100% - 24px, 1120px);
+                padding-top: 24px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card,
+            .info-card,
+            .viewer-header,
+            .viewer-shell {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-card,
+            .info-card {
+                padding: 22px 18px;
+                border-radius: 22px;
+            }
+
+            .viewer-header {
+                padding: 20px 18px;
+            }
+
+            .viewer-shell {
+                padding: 16px;
+            }
+
+            .preview-modal {
+                padding: 12px;
+            }
+
+            .preview-modal__dialog {
+                padding: 48px 16px 16px;
+                border-radius: 24px;
+                max-height: calc(100vh - 24px);
+            }
+
+            h1 {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            .lead {
+                font-size: 1rem;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .site-preview-frame {
+                height: calc(460px / var(--preview-scale));
+            }
+
+            .mobile-preview {
+                width: min(100%, 250px);
+            }
+
+            .mobile-preview-screen {
+                height: 460px;
+            }
+
+            .mobile-preview--modal {
+                width: min(100%, 336px);
+                padding: 12px;
+                border-radius: 38px;
+            }
+
+            .mobile-preview--modal .mobile-preview-screen {
+                height: 620px;
+            }
+
+            .mobile-preview--modal .site-preview-frame {
+                width: calc(100% / var(--modal-preview-scale));
+                height: calc(620px / var(--modal-preview-scale));
+            }
+
+            .pdf-embed {
+                height: 72vh;
+                min-height: 460px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero" aria-label="Presentación del currículum">
+            <div class="hero-card">
+                <span class="eyebrow">Currículum Vitae</span>
+                <h1>Martin Juncos<br>Full Stack Developer</h1>
+                <p class="lead">
+                    Desarrollador de software con formación en Tecnología e Informática y experiencia en entornos
+                    educativos, formativos y técnicos. He trabajado en proyectos que integran desarrollo Full Stack,
+                    diseño de soluciones digitales, bases de datos relacionales y no relacionales, y creación de
+                    contenidos interactivos. Manejo herramientas como JavaScript, React, Node.js y otras tecnologías
+                    del ecosistema web. Me destaco por mi enfoque pedagógico, mi capacidad para comunicar ideas con
+                    claridad y mi compromiso con el trabajo en equipo, la calidad del código y la mejora continua.
+                    Busco aportar mi experiencia y visión integral en entornos que valoren la innovación, la
+                    colaboración interdisciplinaria y el desarrollo profesional.
+                </p>
+                <div class="actions">
+                    <a class="button button-primary" href="#cv-viewer">Ver CV online</a>
+                    <a class="button button-secondary" href="CV_Carlos_Martin_Juncos.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+                    <a class="button button-secondary" href="CV_Carlos_Martin_Juncos.pdf" download>Descargar CV</a>
+                </div>
+            </div>
+
+            <aside class="info-card" aria-label="Vista mobile del CV web">
+                <button class="preview-trigger" type="button" aria-haspopup="dialog" aria-controls="mobile-preview-modal" aria-label="Abrir vista ampliada del CV mobile">
+                    <span class="mobile-preview mobile-preview--static">
+                        <span class="mobile-preview-top"></span>
+                        <span class="mobile-preview-screen">
+                            <img class="mobile-preview-image" src="cv_mobile.png" alt="Vista previa mobile del CV de Martin Juncos">
+                        </span>
+                    </span>
+                </button>
+            </aside>
+        </section>
+
+        <section class="viewer-card" id="cv-viewer" aria-label="Visor del currículum en PDF">
+            <div class="viewer-header">
+                <div>
+                    <h2 class="viewer-title">Visor del CV</h2>
+                    <p class="viewer-copy">
+                        Si tu navegador no muestra el PDF embebido, podés abrirlo en una pestaña nueva o descargarlo.
+                    </p>
+                </div>
+                <div class="actions">
+                    <a class="button button-secondary" href="CV_Carlos_Martin_Juncos.pdf" target="_blank" rel="noopener noreferrer">Abrir en pestaña nueva</a>
+                    <a class="button button-primary" href="CV_Carlos_Martin_Juncos.pdf" download>Descargar PDF</a>
+                </div>
+            </div>
+
+            <div class="viewer-shell">
+                <div class="viewer-frame">
+                    <iframe class="pdf-embed" src="CV_Carlos_Martin_Juncos.pdf" title="Currículum Vitae de Martin Juncos">
+                        <div class="pdf-fallback">
+                            Tu navegador no admite la visualización embebida de PDFs.
+                            <a href="CV_Carlos_Martin_Juncos.pdf" target="_blank" rel="noopener noreferrer">Abrí el CV en una nueva pestaña</a>
+                            o
+                            <a href="CV_Carlos_Martin_Juncos.pdf" download>descargalo aquí</a>.
+                        </div>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <p class="footer-note">
+            PDF original: <a href="CV_Carlos_Martin_Juncos.pdf" target="_blank" rel="noopener noreferrer">CV_Martin_Juncos full-stack.pdf</a>
+        </p>
+    </main>
+
+    <div class="preview-modal" id="mobile-preview-modal" hidden>
+        <div class="preview-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="mobile-preview-title">
+            <button class="preview-modal__close" type="button" aria-label="Cerrar vista ampliada">&times;</button>
+            <h2 id="mobile-preview-title" class="sr-only">Vista ampliada del CV mobile</h2>
+            <div class="mobile-preview mobile-preview--modal">
+                <div class="mobile-preview-top"></div>
+                <div class="mobile-preview-screen">
+                    <iframe
+                        class="site-preview-frame"
+                        src="https://martin-juncos.github.io/Curriculum.github.io/"
+                        title="Vista mobile ampliada del CV web de Martin Juncos"
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const previewTrigger = document.querySelector(".preview-trigger");
+        const previewModal = document.getElementById("mobile-preview-modal");
+        const previewDialog = previewModal?.querySelector(".preview-modal__dialog");
+        const previewClose = document.querySelector(".preview-modal__close");
+        let lastFocusedElement = null;
+
+        if (previewTrigger && previewModal && previewDialog && previewClose) {
+            const getFocusableElements = () =>
+                Array.from(
+                    previewDialog.querySelectorAll(
+                        'button, [href], iframe, [tabindex]:not([tabindex="-1"])'
+                    )
+                ).filter((element) => !element.hasAttribute("disabled"));
+
+            const openModal = () => {
+                lastFocusedElement = document.activeElement;
+                previewModal.hidden = false;
+                document.body.style.overflow = "hidden";
+                previewClose.focus();
+            };
+
+            const closeModal = () => {
+                previewModal.hidden = true;
+                document.body.style.overflow = "";
+                (lastFocusedElement || previewTrigger).focus();
+            };
+
+            previewTrigger.addEventListener("click", openModal);
+            previewClose.addEventListener("click", closeModal);
+
+            previewModal.addEventListener("click", (event) => {
+                if (event.target === previewModal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (previewModal.hidden) {
+                    return;
+                }
+
+                if (event.key === "Escape") {
+                    closeModal();
+                    return;
+                }
+
+                if (event.key === "Tab") {
+                    const focusableElements = getFocusableElements();
+
+                    if (!focusableElements.length) {
+                        event.preventDefault();
+                        return;
+                    }
+
+                    const firstElement = focusableElements[0];
+                    const lastElement = focusableElements[focusableElements.length - 1];
+
+                    if (event.shiftKey && document.activeElement === firstElement) {
+                        event.preventDefault();
+                        lastElement.focus();
+                    } else if (!event.shiftKey && document.activeElement === lastElement) {
+                        event.preventDefault();
+                        firstElement.focus();
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
